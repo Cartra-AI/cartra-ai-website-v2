@@ -11,6 +11,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     title: 'Solutions',
     links: [
       { href: '/os', label: 'Cartra OS' },
+      { href: '/logistics', label: 'Cartra Logistics' },
       { href: '/voice', label: 'Cartra Voice' },
       { href: '/agents', label: 'Cartra Agents' },
       { href: '/brain', label: 'Cartra Brain' },
