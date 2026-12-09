@@ -162,6 +162,7 @@ export const SITEMAP_ROUTES = [
   '/',
   '/os',
   '/logistics',
+  '/efreight',
   '/voice',
   '/voice/spas',
   '/agents',

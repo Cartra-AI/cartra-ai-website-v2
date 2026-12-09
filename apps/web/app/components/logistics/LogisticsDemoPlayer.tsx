@@ -5,44 +5,33 @@ import { DEMO_CHAPTERS } from '../../content/logistics';
 
 type DemoLang = 'en' | 'zh';
 
-const SOURCES: Record<
-  DemoLang,
-  {
-    src: string;
-    trackSrc: string;
-    trackLabel: string;
-    srcLang: string;
-    badge: string;
-    caption: string;
-    chapterHeading: string;
-  }
-> = {
-  en: {
-    src: '/videos/cartra-efreight-demo-en.mp4',
-    trackSrc: '/videos/cartra-efreight-demo-en.vtt',
-    trackLabel: 'English',
-    srcLang: 'en',
-    badge: '2:40 walkthrough · English narration',
-    caption: 'Watch Eva work end to end inside Outlook, e-Freight, and Cartra OS (100% synthetic freight data).',
-    chapterHeading: 'Jump to workflow',
-  },
-  zh: {
-    src: '/videos/cartra-efreight-demo-zh.mp4',
-    trackSrc: '/videos/cartra-efreight-demo-zh.vtt',
-    trackLabel: '中文',
-    srcLang: 'zh',
-    badge: '2:40 完整演示 · 中文普通话配音',
-    caption: '观看 Eva 在 Outlook、e-Freight 与 Cartra OS 中的全流程演示（全部为演示数据，不含真实客户信息）。',
-    chapterHeading: '快速跳转场景',
-  },
+export type LogisticsDemoPlayerProps = {
+  title: string;
+  badgeEn: string;
+  badgeZh: string;
+  captionEn: string;
+  captionZh: string;
 };
 
-export default function LogisticsDemoPlayer() {
+export default function LogisticsDemoPlayer({
+  title,
+  badgeEn,
+  badgeZh,
+  captionEn,
+  captionZh,
+}: LogisticsDemoPlayerProps) {
   const [lang, setLang] = useState<DemoLang>('en');
   const [activeChapter, setActiveChapter] = useState<string>(DEMO_CHAPTERS[0]?.id ?? 'overview');
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const current = SOURCES[lang];
+  const isEn = lang === 'en';
+  const src = isEn ? '/videos/cartra-efreight-demo-en.mp4' : '/videos/cartra-efreight-demo-zh.mp4';
+  const trackSrc = isEn ? '/videos/cartra-efreight-demo-en.vtt' : '/videos/cartra-efreight-demo-zh.vtt';
+  const trackLabel = isEn ? 'English' : '中文';
+  const srcLang = isEn ? 'en' : 'zh';
+  const badge = isEn ? badgeEn : badgeZh;
+  const caption = isEn ? captionEn : captionZh;
+  const chapterHeading = isEn ? 'Jump to workflow' : '快速跳转场景';
 
   function switchLanguage(next: DemoLang) {
     if (next === lang) return;
@@ -83,16 +72,16 @@ export default function LogisticsDemoPlayer() {
       <div className="lp-log-player__bar">
         <div className="lp-log-player__meta">
           <span className="lp-log-player__dot" aria-hidden />
-          <span className="lp-log-player__title">Cartra OS × e-Freight</span>
-          <span className="lp-log-player__badge">{current.badge}</span>
+          <span className="lp-log-player__title">{title}</span>
+          <span className="lp-log-player__badge">{badge}</span>
         </div>
 
         <div className="lp-log-lang" role="group" aria-label="Demo narration language">
           <button
             type="button"
             className="lp-log-lang__btn"
-            aria-pressed={lang === 'en'}
-            data-active={lang === 'en'}
+            aria-pressed={isEn}
+            data-active={isEn}
             onClick={() => switchLanguage('en')}
           >
             English
@@ -100,8 +89,8 @@ export default function LogisticsDemoPlayer() {
           <button
             type="button"
             className="lp-log-lang__btn"
-            aria-pressed={lang === 'zh'}
-            data-active={lang === 'zh'}
+            aria-pressed={!isEn}
+            data-active={!isEn}
             onClick={() => switchLanguage('zh')}
           >
             中文
@@ -120,20 +109,14 @@ export default function LogisticsDemoPlayer() {
           poster="/videos/cartra-efreight-demo-poster.webp"
           onTimeUpdate={handleTimeUpdate}
         >
-          <source src={current.src} type="video/mp4" />
-          <track
-            kind="captions"
-            src={current.trackSrc}
-            srcLang={current.srcLang}
-            label={current.trackLabel}
-            default
-          />
+          <source src={src} type="video/mp4" />
+          <track kind="captions" src={trackSrc} srcLang={srcLang} label={trackLabel} default />
         </video>
       </div>
 
       <div className="lp-log-player__foot">
-        <div className="lp-log-chapters" aria-label={current.chapterHeading}>
-          <span className="lp-log-chapters__label">{current.chapterHeading}</span>
+        <div className="lp-log-chapters" aria-label={chapterHeading}>
+          <span className="lp-log-chapters__label">{chapterHeading}</span>
           <div className="lp-log-chapters__list">
             {DEMO_CHAPTERS.map((ch) => (
               <button
@@ -144,12 +127,12 @@ export default function LogisticsDemoPlayer() {
                 onClick={() => jumpToChapter(ch.id, ch.timeSeconds)}
               >
                 <span className="lp-log-chapter__time">{ch.timeLabel}</span>
-                <span>{lang === 'en' ? ch.labelEn : ch.labelZh}</span>
+                <span>{isEn ? ch.labelEn : ch.labelZh}</span>
               </button>
             ))}
           </div>
         </div>
-        <p className="lp-log-player__caption">{current.caption}</p>
+        <p className="lp-log-player__caption">{caption}</p>
       </div>
     </div>
   );

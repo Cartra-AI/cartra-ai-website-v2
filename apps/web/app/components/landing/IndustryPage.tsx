@@ -82,10 +82,16 @@ export default function IndustryPage({ industry }: { industry: Industry }) {
               <div className="mt-8 flex flex-wrap gap-2 lp-hero-in" style={{ '--d': '240ms' } as CSSProperties}>
                 <CallButton location={`industry_${industry.slug}_hero`}>Book a call</CallButton>
                 {industry.slug === 'logistics' ? (
-                  <Link href="/logistics" className="lp-btn lp-btn--line">
-                    Cartra OS × e-Freight demo
-                    <Arrow />
-                  </Link>
+                  <>
+                    <Link href="/logistics" className="lp-btn lp-btn--line">
+                      Cartra OS for Logistics
+                      <Arrow />
+                    </Link>
+                    <Link href="/efreight" className="lp-btn lp-btn--line">
+                      On e-Freight?
+                      <Arrow />
+                    </Link>
+                  </>
                 ) : (
                   <a href="#use-cases" className="lp-btn lp-btn--line">
                     Where agents work
