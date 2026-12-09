@@ -70,7 +70,7 @@ export type FreightPageConfig = {
     subNote: string;
     crossLink?: { text: string; label: string; href: string };
   };
-  demo: {
+  demo?: {
     title: string;
     badgeEn: string;
     badgeZh: string;
@@ -514,21 +514,9 @@ export const LOGISTICS_PAGE_DATA: FreightPageConfig = {
       'Works across CargoWise, Descartes, Magaya, GoFreight, e-Freight, and custom or legacy web portals — no migration required. · English & 中文 supported.',
     crossLink: {
       text: 'Using e-Freight?',
-      label: 'See our dedicated e-Freight page',
+      label: 'See our dedicated e-Freight page & demo',
       href: '/efreight',
     },
-  },
-  demo: {
-    title: 'Cartra OS × Freight Operations',
-    badgeEn: '2:40 walkthrough · Shown inside e-Freight',
-    badgeZh: '2:40 完整演示 · 以 e-Freight 界面为例',
-    captionEn:
-      'Shown inside e-Freight — Eva works the same way inside CargoWise, Descartes, Magaya, GoFreight, or your TMS (100% synthetic freight data).',
-    captionZh:
-      '演示以 e-Freight 界面为例——Eva 同样适用于 CargoWise、Descartes、Magaya、GoFreight 或贵司自建系统（全部为演示数据，不含真实客户信息）。',
-    videoName: 'Cartra OS Freight Operations Demo Walkthrough',
-    videoDescription:
-      'See Eva, an AI operations coordinator on Cartra OS, sort Outlook folders, enter Pre-Alerts and shipment documents, file ISF 10+2, catch demurrage risks, and learn new rules by email — shown inside e-Freight and built for any freight TMS.',
   },
   platformBanner: {
     tag: 'Why it works with any TMS',
@@ -542,7 +530,7 @@ export const LOGISTICS_PAGE_DATA: FreightPageConfig = {
   },
   workflowsSection: {
     title: 'Built around how freight forwarders actually run',
-    lede: 'Every workflow shown in the walkthrough runs directly inside Outlook and your TMS, tailored to your company’s folders, filing habits, and approval rules.',
+    lede: 'Every workflow runs directly inside Outlook and your TMS, tailored to your company’s folders, filing habits, and approval rules.',
     items: [
       {
         number: '01',
@@ -754,10 +742,6 @@ export const LOGISTICS_PAGE_DATA: FreightPageConfig = {
       a: 'Yes. Eva runs on her own dedicated computer with her own TMS login and operates directly inside the browser or screens your team already uses — plus APIs wherever available. That is why Cartra OS works across CargoWise, Descartes, Magaya, GoFreight, e-Freight, and custom or legacy portals without waiting on IT integrations.',
     },
     {
-      q: 'Why is the walkthrough video shown inside e-Freight?',
-      a: 'e-Freight is one of our deepest native deployments, and it is a clear way to show every step end to end: Outlook sorting, Master/House pre-alert entry, eDocs upload, ISF 10+2 filing, ETA/LFD updates, demurrage alerts, and teaching Eva rules by email. Eva follows the exact same approach inside CargoWise, Descartes, Magaya, GoFreight, or your custom TMS.',
-    },
-    {
       q: 'Do my coordinators have to learn new software?',
       a: 'No. Your TMS and Outlook stay where your team works every day. Staff email Eva directly like any coworker to assign a one-off shipment or teach her a new standing rule, and she replies right inside the thread. Managers use Cartra OS for visibility, daily summaries, and approvals.',
     },
@@ -771,7 +755,7 @@ export const LOGISTICS_PAGE_DATA: FreightPageConfig = {
     },
     {
       q: 'Does it work in both English and Chinese?',
-      a: 'Yes. Your U.S. and overseas offices can email Eva, teach standing rules, and review updates in English or Mandarin Chinese — and you can watch both language versions of our walkthrough right at the top of this page.',
+      a: 'Yes. Your U.S. and overseas offices can email Eva, teach standing rules, and review updates in English or Mandarin Chinese.',
     },
     {
       q: 'How does pricing work?',

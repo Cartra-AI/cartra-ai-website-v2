@@ -93,17 +93,19 @@ export default function FreightLandingPage({ config }: { config: FreightPageConf
           category: 'Logistics & Freight Forwarding',
         })}
       />
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'VideoObject',
-          name: config.demo.videoName,
-          description: config.demo.videoDescription,
-          thumbnailUrl: [absoluteUrl('/videos/cartra-efreight-demo-poster.webp')],
-          contentUrl: absoluteUrl('/videos/cartra-efreight-demo-en.mp4'),
-          duration: 'PT2M40S',
-        }}
-      />
+      {config.demo && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: config.demo.videoName,
+            description: config.demo.videoDescription,
+            thumbnailUrl: [absoluteUrl('/videos/cartra-efreight-demo-poster.webp')],
+            contentUrl: absoluteUrl('/videos/cartra-efreight-demo-en.mp4'),
+            duration: 'PT2M40S',
+          }}
+        />
+      )}
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -119,8 +121,11 @@ export default function FreightLandingPage({ config }: { config: FreightPageConf
       <LandingNav />
 
       <main>
-        {/* ───────── Hero + Demo Video ───────── */}
-        <section className="lp-product-hero lp-log-hero" aria-labelledby="freight-title">
+        {/* ───────── Hero (+ optional Demo Video) ───────── */}
+        <section
+          className={`lp-product-hero lp-log-hero ${config.demo ? '' : 'lp-log-hero--no-demo'}`.trim()}
+          aria-labelledby="freight-title"
+        >
           <div className="lp-wrap">
             <div className="flex flex-wrap items-center gap-3 lp-hero-in" style={{ '--d': '40ms' } as CSSProperties}>
               <Link href="/os" className="lp-product-name-link">
@@ -181,23 +186,53 @@ export default function FreightLandingPage({ config }: { config: FreightPageConf
               </div>
             </div>
 
-            <div className="mt-10 lg:mt-14 lp-hero-in" style={{ '--d': '220ms' } as CSSProperties}>
-              <LogisticsDemoPlayer
-                title={config.demo.title}
-                badgeEn={config.demo.badgeEn}
-                badgeZh={config.demo.badgeZh}
-                captionEn={config.demo.captionEn}
-                captionZh={config.demo.captionZh}
-              />
-            </div>
+            {config.demo && (
+              <div className="mt-10 lg:mt-14 lp-hero-in" style={{ '--d': '220ms' } as CSSProperties}>
+                <LogisticsDemoPlayer
+                  title={config.demo.title}
+                  badgeEn={config.demo.badgeEn}
+                  badgeZh={config.demo.badgeZh}
+                  captionEn={config.demo.captionEn}
+                  captionZh={config.demo.captionZh}
+                />
+              </div>
+            )}
           </div>
         </section>
 
         {/* ───────── One Unified Platform Banner ───────── */}
-        <section className="lp-section" style={{ paddingBottom: 0 }} aria-labelledby="platform-title">
+        <section
+          className={`lp-section ${config.demo ? '' : 'lp-log-banner-section--tight'}`.trim()}
+          style={{ paddingBottom: 0 }}
+          aria-labelledby="platform-title"
+        >
           <div className="lp-wrap">
-            <Reveal>
-              <div className="lp-log-banner">
+            {config.demo ? (
+              <Reveal>
+                <div className="lp-log-banner">
+                  <div>
+                    <p className="lp-tag">{config.platformBanner.tag}</p>
+                    <h2 id="platform-title" className="lp-statement mt-3 max-w-[24ch]">
+                      {config.platformBanner.title}
+                    </h2>
+                    <p className="lp-lede mt-4 max-w-[40rem]">{config.platformBanner.body}</p>
+                  </div>
+                  <div className="lp-log-modules">
+                    <p className="lp-mono" style={{ color: 'var(--lp-muted)' }}>
+                      {config.platformBanner.chipsHeading}
+                    </p>
+                    <ul className="lp-log-modules__grid mt-3" aria-label={config.platformBanner.chipsHeading}>
+                      {config.platformBanner.chips.map((chip) => (
+                        <li key={chip}>{chip}</li>
+                      ))}
+                      <li className="lp-log-modules__more">{config.platformBanner.chipsMore}</li>
+                    </ul>
+                    <p className="lp-small mt-4">{config.platformBanner.chipsNote}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ) : (
+              <div className="lp-log-banner lp-hero-in" style={{ '--d': '220ms' } as CSSProperties}>
                 <div>
                   <p className="lp-tag">{config.platformBanner.tag}</p>
                   <h2 id="platform-title" className="lp-statement mt-3 max-w-[24ch]">
@@ -218,7 +253,7 @@ export default function FreightLandingPage({ config }: { config: FreightPageConf
                   <p className="lp-small mt-4">{config.platformBanner.chipsNote}</p>
                 </div>
               </div>
-            </Reveal>
+            )}
           </div>
         </section>
 
