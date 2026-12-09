@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { absoluteUrl, SITEMAP_ROUTES } from './lib/seo';
 
-const PRODUCT_ROUTES = new Set(['/voice', '/agents', '/brain']);
+const PRODUCT_ROUTES = new Set(['/os', '/logistics', '/efreight', '/voice', '/agents', '/brain']);
 const LOW_PRIORITY_ROUTES = new Set(['/support', '/privacy', '/terms']);
 
 export default function sitemap(): MetadataRoute.Sitemap {
