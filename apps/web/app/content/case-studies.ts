@@ -103,55 +103,8 @@ export const INSURANCE_AGENCY: CaseStudy = {
     'Hands anything that needs a licensed CSR over with a summary, so nobody starts from scratch',
   ],
   results: [
-    { value: '10,000+', label: 'calls handled every month' },
+    { value: '30,000+', label: 'calls handled every month' },
     { value: '3', label: 'departments live within 2 months' },
-  ],
-};
-
-export const KOREAN_SPA: CaseStudy = {
-  id: 'korean-spa',
-  client: 'Wellness facility, Irvine, CA, 50 people',
-  product: 'Cartra Voice',
-  photo: 'wellness-sauna.webp',
-  // Tall photo: frame the lamp and benches.
-  photoFocus: 'center 55%',
-  title: 'Appointments booked and questions answered around the clock.',
-  challenge:
-    'Clients call to book and ask the same handful of questions, often while the front desk is busy with the people standing in front of them.',
-  built:
-    'Cartra Voice, built around the facility’s schedule and the answers its staff give every day, so the front desk can focus on the clients in the room.',
-  steps: [
-    'Answers every call, day or night',
-    'Books appointments over the phone',
-    'Answers recurring questions the way staff would',
-    'Leaves the front desk free for the clients in the room',
-  ],
-  results: [
-    { value: '5,000', label: 'calls handled every month' },
-    { value: '~30', label: 'appointments booked every day' },
-    { value: '<2 wks', label: 'from kickoff to live' },
-  ],
-};
-
-export const MED_SPA: CaseStudy = {
-  id: 'med-spa',
-  client: 'Med spa, Flagstaff, AZ',
-  product: 'Cartra Voice',
-  photo: 'med-spa-treatment.webp',
-  // Tall photo: frame the treatment jars on the wooden tray.
-  photoFocus: 'center 35%',
-  title: 'Phones answered while the team is with patients.',
-  challenge:
-    'When the team is with patients, the phone goes unanswered, and callers who reach voicemail often book somewhere else.',
-  built: 'Cartra Voice answering the med spa’s phones, so every caller gets an answer even when the whole team is busy.',
-  steps: [
-    'Answers every call, including during treatments',
-    'Handles new client inquiries',
-    'Passes on anything that needs staff',
-  ],
-  results: [
-    { value: '16%', label: 'revenue increase after go-live' },
-    { value: '1,000', label: 'calls handled every month' },
   ],
 };
 
