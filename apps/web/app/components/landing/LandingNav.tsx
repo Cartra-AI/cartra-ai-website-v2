@@ -20,8 +20,6 @@ const MENUS: Menu[] = [
     label: 'Solutions',
     items: [
       { href: '/os', label: 'Cartra OS', note: 'One workspace for people and agents' },
-      { href: '/logistics', label: 'Cartra Logistics', note: 'Cartra OS for forwarders on any TMS' },
-      { href: '/efreight', label: 'Cartra × e-Freight', note: 'Official AI platform for e-Freight' },
       { href: '/voice', label: 'Cartra Voice', note: 'AI voice agents for every call' },
       { href: '/agents', label: 'Cartra Agents', note: 'AI teammates for operations work' },
       { href: '/brain', label: 'Cartra Brain', note: 'Your company’s knowledge, put to work' },

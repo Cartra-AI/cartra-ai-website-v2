@@ -797,6 +797,16 @@ body:has(.lp[data-palette='paper']) {
   color: var(--lp-muted);
 }
 
+.lp[data-palette='paper'] .lp-stories--one .lp-story .lp-h4 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.lp[data-palette='paper'] .lp-stories--one .lp-story__num {
+  font-size: clamp(1.875rem, 2.6vw, 2.25rem);
+}
+
 /* Example stories and the platform / built-for-you panels: flat, no pastels. */
 .lp[data-palette='paper'] .lp-stories > * .lp-story--example,
 .lp[data-palette='paper'] .lp-approach__col,

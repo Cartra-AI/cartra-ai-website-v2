@@ -16,11 +16,25 @@
 import type { VoiceScript } from '../components/landing/VoiceCall';
 import {
   DATA_OWNERSHIP,
-  MED_SPA_STORY,
-  WAXING_STUDIO_STORY,
   type ProductLogo,
   type ProductStory,
 } from './products';
+
+const MED_SPA_STORY: ProductStory = {
+  kind: 'case-study',
+  industry: 'Med spa, Flagstaff, AZ',
+  title: 'Phones answered while the team is with patients',
+  body: 'The med spa added Cartra Voice to answer its phones, so callers get an answer even when the team is with patients. After it went live, revenue rose 16%.',
+  results: ['1,000 calls handled every month', 'Revenue up 16% after adding Cartra Voice'],
+};
+
+const WAXING_STUDIO_STORY: ProductStory = {
+  kind: 'case-study',
+  industry: 'Waxing studio, Salt Lake City, UT',
+  title: 'Cancellations turned into reschedules',
+  body: 'When a client calls to cancel, Cartra Voice offers them another time instead of just taking the cancellation. Nearly a quarter of those calls now end with a new appointment on the books rather than an empty slot.',
+  results: ['1,500 calls handled every month', '23% of would-be cancellations rescheduled instead'],
+};
 
 export const SPAS = {
   path: '/voice/spas',
