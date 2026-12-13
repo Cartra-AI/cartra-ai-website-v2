@@ -121,33 +121,6 @@ export const OUTCOMES = [
   },
 ];
 
-export const DEPARTMENTS = [
-  {
-    name: 'Customer service',
-    body: 'Answer every call, resolve routine requests end to end, and give every rep the right answer in seconds.',
-  },
-  {
-    name: 'Sales and revenue',
-    body: 'Call new leads back in minutes, qualify them on your criteria, and keep the CRM clean without chasing reps.',
-  },
-  {
-    name: 'Operations',
-    body: 'Orders, scheduling, documents, and status updates handled across your systems, with exceptions surfaced early.',
-  },
-  {
-    name: 'Finance',
-    body: 'Invoice intake, matching, reconciliation, and collections follow-up, all inside your existing controls.',
-  },
-  {
-    name: 'Marketing',
-    body: 'Content, product answers, and campaign research grounded in what your company actually knows.',
-  },
-  {
-    name: 'People and training',
-    body: 'New hires ramp on your real procedures, and senior people stop answering the same questions.',
-  },
-];
-
 export const FAQS = [
   {
     q: 'What does Cartra actually do?',

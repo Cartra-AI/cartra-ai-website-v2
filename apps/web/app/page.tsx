@@ -13,7 +13,7 @@ import LogoMarquee from './components/landing/integrations/LogoMarquee';
 import BeyondLogos from './components/landing/integrations/BeyondLogos';
 import { Arrow, CallButton, Reveal } from './components/landing/primitives';
 import { ClosingSection, FaqSection } from './components/landing/sections';
-import { DEPARTMENTS, FAQS, HERO, OUTCOMES } from './components/landing/content';
+import { FAQS, HERO, OUTCOMES } from './components/landing/content';
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Cartra: Custom AI Agents for Businesses',
@@ -176,31 +176,6 @@ export default function Home() {
                     </h3>
                     <p className="lp-body mt-3 max-w-[30rem]">{o.body}</p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ───────── Where we deploy ───────── */}
-        <section className="lp-section lp-on-ink" aria-labelledby="deploy-title">
-          <div className="lp-wrap">
-            <Reveal className="text-center">
-              <span className="lp-tag lp-tag--muted">Where we deploy</span>
-              <h2 id="deploy-title" className="lp-display lp-h2 mt-6 mx-auto max-w-[17ch]">
-                Built for the teams that run your business.
-              </h2>
-              <p className="lp-lede mx-auto mt-6 max-w-[40rem]">
-                Cartra works across the functions where calls, paperwork, and questions pile up, with agents built around
-                how each team already works.
-              </p>
-            </Reveal>
-
-            <div className="mt-14 lg:mt-20 grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-10">
-              {DEPARTMENTS.map((d, i) => (
-                <Reveal key={d.name} delay={(i % 3) * 90} className="lp-dept">
-                  <h3 className="lp-h4">{d.name}</h3>
-                  <p className="lp-small">{d.body}</p>
                 </Reveal>
               ))}
             </div>
